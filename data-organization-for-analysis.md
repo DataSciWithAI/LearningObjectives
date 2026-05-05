@@ -229,11 +229,13 @@ After editing or creating files:
 
 Using the repository from Exercise 3.1:
 
-1. Download the sample file provided by your instructor (or create a small CSV file with five rows and three columns of invented data).
+**Important data safety note:** For this exercise, use **synthetic, invented, or properly de-identified training data only**. **Do not upload PHI, regulated human-subjects data, or other sensitive data to GitHub repositories, including private repositories, unless you have explicit institutional approval (for example, IRB approval and/or a data use agreement).**
+
+1. Download the sample file provided by your instructor (or create a small CSV file with five rows and three columns of invented data). Use only invented/synthetic or properly de-identified training data for this exercise.
 2. In the GitHub IDE, upload the file to `data/raw/`.
-3. Commit with the message `Add raw survey data file`.
+3. Commit with the message `Add raw sample data file`.
 4. Now imagine the file was accidentally placed in the wrong folder. Use the IDE to move it to `data/processed/` by creating a new file at the correct path, pasting the content, committing, and then deleting the original.
-5. Commit the deletion with the message `Move survey data to processed folder`.
+5. Commit the deletion with the message `Move sample data to processed folder`.
 
 *Reflection:* What does the commit history reveal about this "mistake and correction"? How is this different from simply overwriting a file?
 
