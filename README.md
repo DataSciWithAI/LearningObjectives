@@ -1,3 +1,15 @@
+# Overview
+
+This is an experimental use of GitHub classroom plus coding agents
+to create an AI-friendly Data Science course for graduate-level students
+in public health.
+
+Key resources available 6 May 2026
+
+- [Data organization concepts in the context of GitHub]
+- [Tabular data management and exploration]
+
+
 # LearningObjectives
 
 Overall learning objectives for the DataSciWithAI resource
