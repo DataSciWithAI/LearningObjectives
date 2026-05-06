@@ -239,21 +239,64 @@ This cycle is the backbone of **reproducible, collaborative data science** and i
 
 ## 7. Exercises
 
-1. **Inspect the header row.** Open the children's health conditions CSV in the GitHub web interface. List the 16 column names and, for each one, record whether the preview shows it as text or a number.
+Work through the exercises in order — each one builds on the folder structure established in the previous step.
 
-2. **Draft a data dictionary.** Using the GitHub web IDE (press `.` on the repository page to open the in-browser editor), create a new file named `data/raw/codebook-children-health.md`. Add a Markdown table with columns for `Column Name`, `Type`, `Description`, and `Known Issues`. Complete at least five rows using the information in Section 2.1.
+### Exercise 1 — Reorganize the repository
 
-3. **Ask Copilot to help.** In the GitHub web IDE's Copilot Chat panel, paste the header row of the CSV and ask: *"What data-type problems might a data scientist encounter with these columns?"* Compare Copilot's response to Section 2.2.
+Good data-management practice calls for separating raw data from processed data, scripts, and written documents. Using the GitHub web IDE (press `.` on the repository page), confirm that the repository now contains the following top-level folders. They were set up as part of this learning module, so you should be able to see them already:
 
-4. **Explore in Positron.** Clone this repository locally and open it in Positron. In an R console, run:
-   ```r
-   library(readr)
-   dat <- read_csv("data/raw/Health_conditions_among_children_under_age_18.csv")
-   dplyr::glimpse(dat)
-   ```
-   Note which columns R inferred as `<chr>` (character) versus `<dbl>` (double). Do the inferred types match Section 2.1?
+```
+data/
+  raw/          ← original, unmodified datasets
+docs/           ← written deliverables: reflections, essays
+software/
+  R/            ← R analysis scripts
+```
 
-5. **Compare IDEs.** Write a short paragraph (5–8 sentences) describing one task you found easier in the GitHub web IDE and one task you could only accomplish in Positron. Commit your paragraph as a new Markdown file in the `docs/` folder of this repository.
+Open `data/raw/README.md` and read the provenance note for the children's health conditions CSV. Notice that it records the source agency, download date, row count, and known data-quality issues. Discuss with a classmate: what additional provenance information would be useful for a public-health researcher who discovers this file a year from now?
+
+### Exercise 2 — Draft a data dictionary
+
+Using the GitHub web IDE, create a new file named `data/raw/codebook-children-health.md`. Add a Markdown table with columns for `Column Name`, `Type`, `Description`, and `Known Issues`. Complete at least eight rows using the information in Section 2.1. Pay particular attention to the columns flagged as problematic in Section 2.2 (`YEAR`, `STUB_LABEL_NUM`, `ESTIMATE`, `SE`, `FLAG`).
+
+Save and commit the file with a clear commit message such as `Add codebook for children's health conditions dataset`.
+
+### Exercise 3 — Ask Copilot to help
+
+In the GitHub web IDE's Copilot Chat panel, paste the header row of the CSV (you can copy it from the first line of `data/raw/README.md` or from the file preview) and ask:
+
+> *"What data-type problems might a data scientist encounter with these columns?"*
+
+Compare Copilot's response to Section 2.2. Did it identify the `YEAR` parsing issue and the suppression-flag pattern? Note any gaps — these illustrate what AI assistance can and cannot detect without actually running the data through a statistical environment.
+
+### Exercise 4 — Explore in Positron and verify
+
+Clone this repository locally and open it in Positron. Open the file `software/R/explore-health-data.R` and run it section by section in the R console.
+
+**Verification targets** — your output should match these numbers exactly:
+
+| Check | Expected value |
+|-------|---------------|
+| Total rows | 2,744 |
+| Total columns | 16 |
+| Unique health conditions (`PANEL`) | 8 |
+| Rows where `ESTIMATE` is not missing | 2,516 |
+
+If any number differs, check that (a) you are reading the correct file from `data/raw/`, and (b) the CSV has not been accidentally modified. A mismatch is itself a finding worth recording — it may indicate a data-update between the version in this repository and a later release from NCHS.
+
+After verifying the output, answer these questions in comments at the bottom of the script:
+
+1. Which columns did `readr` infer as `<chr>` (character)? Do those match the "Type in File" column of Section 2.1?
+2. How many rows are suppressed (`FLAG == "..."`)?
+3. What is the first and last year interval in the dataset?
+
+Save your annotated script (with comments added) back to `software/R/explore-health-data.R` and commit it.
+
+### Exercise 5 — Reflect on IDE choice
+
+Write a short essay (5–8 sentences) that addresses the following: describe one task from these exercises that was easier or only possible in the GitHub web IDE, and one task that was easier or only possible in Positron. Explain what each tool's strength reveals about its design purpose.
+
+Save your essay as `docs/ide-comparison-reflection.md` and commit it to the repository. Use a commit message that makes it clear this is a written reflection, e.g., `Add IDE comparison reflection (Exercise 5)`.
 
 ---
 
