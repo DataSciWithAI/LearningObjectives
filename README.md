@@ -6,7 +6,7 @@ in public health.
 
 Key resources available 6 May 2026
 
-- [Data organization concepts in the context of GitHub]
+- [Data organization concepts in the context of GitHub](https://github.com/DataSciWithAI/LearningObjectives/blob/main/data-organization-for-analysis.md)
 - [Tabular data management and exploration]
 
 
